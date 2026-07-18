@@ -1,0 +1,24 @@
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+Copyright (c) 2027 The CurricKG-Bench authors
+
+The data in this repository (the structured curriculum standard, the derived
+knowledge-graph triples, the task files, the cached result artifacts, and the
+data card) are licensed under the Creative Commons Attribution-NonCommercial 4.0
+International License (CC BY-NC 4.0).
+
+You are free to share and adapt the material for non-commercial purposes, under
+the terms of attribution. The full, authoritative legal text is available at:
+
+    https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+A human-readable summary is at:
+
+    https://creativecommons.org/licenses/by-nc/4.0/
+
+Note on scope and provenance: this release contains only derived annotations and
+short evidence spans. It does NOT redistribute the raw third-party source
+materials (the curriculum-standard PDF or the textbook PDFs); those remain the
+property of their respective copyright holders and are available from their
+official sources. The accompanying source code is licensed separately under the
+MIT License (see LICENSE-CODE).

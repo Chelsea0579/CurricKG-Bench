@@ -1,0 +1,171 @@
+{
+ "model": "deepseek-v4-pro",
+ "rq2": {
+  "audit": 0,
+  "arms": {
+   "C0": {
+    "acc": 0.6463,
+    "wilson": [
+     0.5661,
+     0.7189
+    ],
+    "cluster": [
+     0.563,
+     0.7235
+    ],
+    "n": 147
+   },
+   "RND": {
+    "acc": 0.7483,
+    "wilson": [
+     0.6724,
+     0.8115
+    ],
+    "cluster": [
+     0.677,
+     0.8273
+    ],
+    "n": 147
+   },
+   "RAG": {
+    "acc": 0.7687,
+    "wilson": [
+     0.6942,
+     0.8295
+    ],
+    "cluster": [
+     0.6913,
+     0.8525
+    ],
+    "n": 147
+   },
+   "DECOY": {
+    "acc": 0.7347,
+    "wilson": [
+     0.658,
+     0.7994
+    ],
+    "cluster": [
+     0.6536,
+     0.8151
+    ],
+    "n": 147
+   },
+   "SC_FAR": {
+    "acc": 0.7211,
+    "wilson": [
+     0.6437,
+     0.7872
+    ],
+    "cluster": [
+     0.6408,
+     0.8116
+    ],
+    "n": 147
+   }
+  },
+  "contrasts": {
+   "RAG-C0": {
+    "delta": 0.1224,
+    "cluster_ci": [
+     0.037,
+     0.233
+    ],
+    "mcnemar": {
+     "b": 31,
+     "c": 13,
+     "p": 0.0066
+    }
+   },
+   "RND-C0": {
+    "delta": 0.102,
+    "cluster_ci": [
+     0.011,
+     0.197
+    ],
+    "mcnemar": {
+     "b": 24,
+     "c": 9,
+     "p": 0.009
+    }
+   },
+   "RAG-RND": {
+    "delta": 0.0204,
+    "cluster_ci": [
+     -0.028,
+     0.078
+    ],
+    "mcnemar": {
+     "b": 15,
+     "c": 12,
+     "p": 0.5716
+    }
+   },
+   "RAG-DECOY": {
+    "delta": 0.034,
+    "cluster_ci": [
+     -0.034,
+     0.108
+    ],
+    "mcnemar": {
+     "b": 16,
+     "c": 11,
+     "p": 0.3449
+    }
+   },
+   "RAG-SC_FAR": {
+    "delta": 0.0476,
+    "cluster_ci": [
+     -0.031,
+     0.125
+    ],
+    "mcnemar": {
+     "b": 19,
+     "c": 12,
+     "p": 0.2153
+    }
+   }
+  },
+  "delta_definition": "delta = (b - c) / 147, the observed paired difference over all 147 items, matching the paper; b/c are the McNemar discordant counts."
+ },
+ "rq4": {
+  "floor4": 0.4931,
+  "fourway": {
+   "n": 289,
+   "acc": 0.6713,
+   "wilson": [
+    0.6152,
+    0.7229
+   ],
+   "recall": {
+    "1-2": 0.76,
+    "3-4": 0.74,
+    "5-6": 0.61,
+    "7-9": 0.64
+   }
+  },
+  "primary_subset": {
+   "n": 146,
+   "acc": 0.6986,
+   "wilson": [
+    0.6199,
+    0.7672
+   ],
+   "recall": {
+    "1-2": 0.76,
+    "3-4": 0.74,
+    "5-6": 0.61,
+    "7-9": 0.0
+   }
+  },
+  "binary": {
+   "acc": 0.8138,
+   "wilson": [
+    0.765,
+    0.8544
+   ],
+   "n": 290
+  }
+ },
+ "description": "RQ2 grounding decomposition + RQ4 granularity replicated on the strongest frontier model DeepSeek-v4-pro (paper Sections 4.2 and 4.4). Same band-masked retrieval construction and reasoning protocol as the placement panel. v4-pro is a reasoning model queried afresh here, so its closed-book C0 (64.6%) differs from the cached panel value (70.7%) by run-to-run variance; this does not affect the contrasts, which are computed within the same run."
+}

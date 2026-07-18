@@ -1,0 +1,40 @@
+{
+ "description": "KG diagnostics (the paper's KG-diagnostics table (main and appendix)). T2 calibration, T3 counterfactual rejection, T4 standard realization, and three-judge triple faithfulness. These are LLM-judge-based and are corroborating evidence, not human-adjudicated ground truth.",
+ "T4_realization": {
+  "note": "289 of 290 requirements rated; one requirement was not rated.",
+  "primary": {
+   "n": 146,
+   "full_or_partial_pct": 80.8,
+   "fully_realized_pct": 7.5
+  },
+  "junior_high": {
+   "n": 143,
+   "full_or_partial_pct": 68.5,
+   "fully_realized_pct": 4.9
+  },
+  "all": {
+   "n": 289,
+   "full_or_partial_pct": 74.7,
+   "fully_realized_pct": 6.2
+  }
+ },
+ "triple_faithfulness": {
+  "judges": [
+   "deepseek-v4-pro",
+   "deepseek-v4-flash",
+   "deepseek-chat"
+  ],
+  "n_sampled": 240,
+  "n_rated_by_all_three": 239,
+  "majority_faithful": 0.6778,
+  "fleiss_kappa": 0.6485,
+  "per_judge_faithful": {
+   "deepseek-v4-pro": 0.6611,
+   "deepseek-v4-flash": 0.6583,
+   "deepseek-chat": 0.7417
+  },
+  "full_agreement_frac": 0.7741,
+  "sampling": "stratified (130 primary, 110 junior-high)",
+  "caveat": "All three judges share a provider, so kappa may overstate their independence."
+ }
+}

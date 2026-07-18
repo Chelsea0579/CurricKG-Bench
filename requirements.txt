@@ -1,0 +1,10 @@
+# reproduce.py uses only the Python standard library (no dependencies).
+#
+# Optional, only if you go beyond offline reproduction:
+#   evaluate_example.py (query a model via an OpenAI-compatible API) -> openai
+#   re-running the supervised cue baselines (TF-IDF / embedding, LOCO) ->
+#       scikit-learn, and for the BGE-M3 embedding cue: transformers, torch
+#
+# Install what you need, e.g.:  pip install openai
+openai>=1.0.0
+scikit-learn

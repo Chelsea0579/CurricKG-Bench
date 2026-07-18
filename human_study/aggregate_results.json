@@ -1,0 +1,118 @@
+{
+ "subset": "60-item stratified subset of primary curriculum placement (20 items per band)",
+ "n_items": 60,
+ "n_experts": 5,
+ "closed_book": {
+  "pooled_majority_accuracy": 0.8,
+  "wilson_95ci": [
+   0.682,
+   0.882
+  ],
+  "fleiss_kappa": 0.898,
+  "per_expert_accuracy_range": [
+   0.733,
+   0.8
+  ]
+ },
+ "open_book_band_masked": {
+  "pooled_majority_accuracy": 0.967,
+  "wilson_95ci": [
+   0.886,
+   0.991
+  ],
+  "fleiss_kappa": 0.89,
+  "per_expert_accuracy_range": [
+   0.933,
+   0.967
+  ]
+ },
+ "item_level": {
+  "closed_majority_correct": 48,
+  "open_majority_correct": 58,
+  "residual_errors": 2,
+  "residual_all_adjacent_band": true
+ },
+ "recoverability_gate": {
+  "criterion": "open-book majority accuracy >= 0.90 AND Fleiss kappa >= 0.40",
+  "passes_on_point_estimate": true,
+  "note": "The open-book Wilson lower bound (0.886) dips just below the 0.90 threshold; a larger expert pool would tighten the gate."
+ },
+ "privacy": "Only aggregate statistics are released. Individual expert responses, per-expert identifiers, and any identifying metadata are withheld.",
+ "per_expert_accuracy": {
+  "closed_book": [
+   0.8,
+   0.75,
+   0.767,
+   0.733,
+   0.783
+  ],
+  "open_book_band_masked": [
+   0.95,
+   0.933,
+   0.967,
+   0.967,
+   0.95
+  ],
+  "mean_closed": 0.767,
+  "mean_open": 0.953,
+  "min_open": 0.933
+ },
+ "symmetric_human_model_analysis": {
+  "description": "Symmetric/paired reanalysis of the matched human-model gap (paper Section 4.3). Per-expert accuracy replaces the ensemble majority; the gap is tested with a concept-cluster bootstrap of the mean-expert-minus-model accuracy gap and a paired mid-p McNemar of the expert majority against each model.",
+  "cluster_gap_ci_mean_expert_minus_model": {
+   "Gemini-2.5-pro": {
+    "gap_pp": 12.0,
+    "ci_pp": [
+     2.1,
+     23.1
+    ]
+   },
+   "Claude-Opus-4.5": {
+    "gap_pp": 13.7,
+    "ci_pp": [
+     2.4,
+     25.1
+    ]
+   },
+   "DeepSeek-v4-pro": {
+    "gap_pp": 13.7,
+    "ci_pp": [
+     3.5,
+     24.1
+    ]
+   },
+   "DeepSeek-v4-flash": {
+    "gap_pp": 15.3,
+    "ci_pp": [
+     8.5,
+     22.9
+    ]
+   },
+   "GPT-5.1": {
+    "gap_pp": 18.7,
+    "ci_pp": [
+     5.8,
+     33.3
+    ]
+   }
+  },
+  "paired_midp_mcnemar_majority_vs_model_holm_p": {
+   "GPT-5.1": 0.0049,
+   "DeepSeek-v4-flash": 0.0137,
+   "Claude-Opus-4.5": 0.0388,
+   "DeepSeek-v4-pro": 0.0388,
+   "Gemini-2.5-pro": 0.0388
+  },
+  "unpaired_fisher_majority_vs_model_holm_p": {
+   "GPT-5.1": 0.011,
+   "DeepSeek-v4-flash": 0.0335,
+   "Claude-Opus-4.5": 0.0477,
+   "DeepSeek-v4-pro": 0.0477,
+   "Gemini-2.5-pro": 0.0477
+  },
+  "conservative_edge_case": {
+   "weakest_expert_vs_best_model": "paired mid-p McNemar p=0.065 (under-powered at n=60)"
+  },
+  "privacy_note": "These per-expert and paired/cluster results are computed from per-expert item-level responses, which are withheld for privacy; only the aggregate results here are released, so the paired/cluster tests cannot be recomputed offline from the public release."
+ }
+}

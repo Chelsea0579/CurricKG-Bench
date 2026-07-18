@@ -1,0 +1,21 @@
+CurricKG-Bench — T1 curriculum-placement prompt
+================================================
+
+The model is prompted in the original Chinese, closed-book, with no exemplars,
+and must output a single band letter. The first A/B/C token is parsed.
+
+--- 3-way primary prompt (Chinese, as used) ---
+下面是义务教育小学科学课程标准中的一条内容要求。判断它属于哪个学段：A=1~2年级  B=3~4年级  C=5~6年级。只输出一个字母 A、B 或 C，不要解释。
+
+--- English rendering (for readers) ---
+The following is one content requirement from the compulsory-education
+primary-school science curriculum standard. Decide which grade band it belongs
+to: A = grades 1-2, B = grades 3-4, C = grades 5-6. Output only a single letter
+A, B, or C; do not explain.
+
+--- 4-way / full-standard variant ---
+Adds "D = grades 7-9" to the label space for the all-290 4-way task; a binary
+variant contrasts primary (grades 1-6) vs. junior-high (grades 7-9).
+
+Decoding: temperature 0, max_tokens small, parse the first A/B/C(/D) token.
+The requirement text is supplied as the user turn.
